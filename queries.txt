@@ -1,0 +1,3 @@
+from tickets.models import Ticket
+Ticket.objects.filter(priority="High")
+Ticket.objects.filter(category__name="Network").count()
