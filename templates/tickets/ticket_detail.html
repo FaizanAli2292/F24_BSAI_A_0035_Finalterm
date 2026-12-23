@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h2>{{ ticket.title }}</h2>
+  <p>{{ ticket.description|linebreaks }}</p>
+  <ul class="list-group mb-3">
+    <li class="list-group-item">Priority: {{ ticket.priority }}</li>
+    <li class="list-group-item">Category: {{ ticket.category.name }}</li>
+    <li class="list-group-item">Reporter: {{ ticket.reporter.username }}</li>
+    <li class="list-group-item">Created: {{ ticket.created_at|date:"d M Y" }}</li>
+  </ul>
+  <a class="btn btn-secondary" href="{% url 'ticket_list' %}">Back to list</a>
+{% endblock %}
