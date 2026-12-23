@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 
 {% block content %}
+  <div class="card p-4">
   <h2>{{ ticket.title }}</h2>
   <p>{{ ticket.description|linebreaks }}</p>
   <ul class="list-group mb-3">
@@ -13,4 +14,5 @@
     {% if user == ticket.reporter %}
     <a class="btn btn-primary" href="{% url 'ticket_update' ticket.pk %}">Edit</a>
   {% endif %}
+  </div>
 {% endblock %}

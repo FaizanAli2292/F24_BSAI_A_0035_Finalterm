@@ -1,20 +1,18 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <h2>All Tickets</h2>
-  <div class="list-group">
-    {% for ticket in tickets %}
-      <div class="list-group-item">
-        <h5><a href="{{ ticket.get_absolute_url }}">{{ ticket.title }}</a></h5>
-        <p class="mb-0">
-          Priority: {{ ticket.priority }} |
-          Category: {{ ticket.category.name }} |
-          Reporter: {{ ticket.reporter.username }} |
-          Created: {{ ticket.created_at|date:"d M Y" }}
-        </p>
+  <h2 class="mb-3">All Tickets</h2>
+  {% for ticket in tickets %}
+    <div class="card ticket-card mb-3">
+      <div class="card-body">
+        <div class="d-flex justify-content-between">
+          <h5><a class="text-decoration-none" href="{{ ticket.get_absolute_url }}">{{ ticket.title }}</a></h5>
+          <span class="badge align-self-start {% if ticket.priority == 'High' %}bg-danger{% elif ticket.priority == 'Medium' %}bg-warning text-dark{% else %}bg-success{% endif %}">{{ ticket.priority }}</span>
+        </div>
+        <small class="text-muted">{{ ticket.category.name }} | {{ ticket.reporter.username }} | {{ ticket.created_at|date:"d M Y" }}</small>
       </div>
-    {% empty %}
-      <p>No tickets yet.</p>
-    {% endfor %}
-  </div>
+    </div>
+  {% empty %}
+    <p>No tickets yet.</p>
+  {% endfor %}
 {% endblock %}

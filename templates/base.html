@@ -1,5 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
+  <style>
+    body { background: #f1f4f9; }
+    .navbar { background: linear-gradient(90deg, #1e3a8a, #2563eb); }
+    .navbar-brand { font-weight: 700; font-size: 1.4rem; }
+    .card { border: none; border-radius: 12px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); }
+    .ticket-card { transition: transform 0.2s; }
+    .ticket-card:hover { transform: translateY(-3px); }
+    form p label { display: block; font-weight: 600; margin-bottom: 4px; }
+    form p input, form p select, form p textarea {
+      width: 100%; padding: 8px 12px; border: 1px solid #ced4da; border-radius: 8px;
+    }
+  </style>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,7 +34,7 @@
       {% endif %}
     </div>
   </nav>
-  <main class="container mt-4">
+   <main class="container mt-4" style="max-width: 800px;">
     {% block content %}{% endblock %}
   </main>
 </body>
